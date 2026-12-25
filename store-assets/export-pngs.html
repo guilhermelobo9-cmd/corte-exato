@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exportar PNGs — Google Play Store (Corte Exato)</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 28px 20px;
+      background: #111629;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    h1 { margin: 0; font-size: 28px; font-weight: 900; }
+    p { margin: 4px 0 0; color: rgba(248, 250, 252, 0.72); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    img { max-width: 100%; border-radius: 14px; background: #0d1020; display: block; }
+    button {
+      height: 44px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff3b5c, #ff7a45);
+      color: #fff;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <h1>Assets da Google Play Store — Corte Exato</h1>
+      <p>Clique nos botões abaixo para exportar em PNG exatamente nos tamanhos exigidos pelo Google Play Console e Capacitor.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <strong>Ícone Play Store (512×512 PNG)</strong>
+        <img id="imgIcon" src="icon-512.svg" alt="Ícone Corte Exato" style="width:220px;height:220px;" />
+        <button onclick="exportSvg('icon-512.svg', 512, 512, 'playstore-icon-512.png')">⬇ Baixar 512×512 PNG</button>
+        <button onclick="exportSvg('icon-512.svg', 1024, 1024, 'capacitor-icon-1024.png')">⬇ Baixar 1024×1024 PNG (Capacitor)</button>
+      </div>
+
+      <div class="card" style="grid-column: span 2;">
+        <strong>Banner / Feature Graphic (1024×500 PNG)</strong>
+        <img id="imgBanner" src="feature-graphic-1024x500.svg" alt="Banner Corte Exato" />
+        <button onclick="exportSvg('feature-graphic-1024x500.svg', 1024, 500, 'feature-graphic-1024x500.png')">⬇ Baixar 1024×500 PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function exportSvg(src, w, h, filename) {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        canvas.toBlob((blob) => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+        }, 'image/png');
+      };
+      img.src = src;
+    }
+  </script>
+</body>
+</html>
