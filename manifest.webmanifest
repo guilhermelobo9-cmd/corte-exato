@@ -1,0 +1,19 @@
+{
+  "name": "Corte Exato — Desafio 50/50",
+  "short_name": "Corte Exato",
+  "description": "O desafio viciante de precisão 50/50. Corte formas exatamente na metade e bata o Desafio Diário!",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF7ED",
+  "theme_color": "#FFF7ED",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
