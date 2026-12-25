@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111629"/>
+      <stop offset="52%" stop-color="#1b2038"/>
+      <stop offset="100%" stop-color="#2c1730"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="76%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#ff3b5c" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="22%" cy="22%" r="40%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleG" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff5a76"/>
+      <stop offset="100%" stop-color="#ffb703"/>
+    </linearGradient>
+    <linearGradient id="slashG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#ffe58f" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#ffe58f" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="wL"><polygon points="0,0 792,0 730,500 0,500"/></clipPath>
+    <clipPath id="wR"><polygon points="792,0 1024,0 1024,500 730,500"/></clipPath>
+    <filter id="sd" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.48"/>
+    </filter>
+    <filter id="gl" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="500" fill="url(#bg)"/>
+  <rect width="1024" height="500" fill="url(#glow1)"/>
+  <rect width="1024" height="500" fill="url(#glow2)"/>
+
+  <!-- Grade sutil -->
+  <g stroke="#ffffff" stroke-opacity="0.045" stroke-width="1.5">
+    <line x1="0" y1="100" x2="1024" y2="100"/><line x1="0" y1="200" x2="1024" y2="200"/>
+    <line x1="0" y1="300" x2="1024" y2="300"/><line x1="0" y1="400" x2="1024" y2="400"/>
+    <line x1="128" y1="0" x2="128" y2="500"/><line x1="256" y1="0" x2="256" y2="500"/>
+    <line x1="384" y1="0" x2="384" y2="500"/><line x1="512" y1="0" x2="512" y2="500"/>
+    <line x1="640" y1="0" x2="640" y2="500"/><line x1="768" y1="0" x2="768" y2="500"/>
+    <line x1="896" y1="0" x2="896" y2="500"/>
+  </g>
+
+  <!-- Coluna esquerda: Tipografia de impacto -->
+  <g transform="translate(72, 114)">
+    <rect x="0" y="0" width="218" height="36" rx="18" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    <circle cx="20" cy="18" r="5" fill="#22c55e"/>
+    <text x="36" y="23" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="14" letter-spacing="1.6" fill="#f8fafc">DESAFIO 50 / 50</text>
+
+    <text x="0" y="128" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="900" font-size="84" letter-spacing="-3" fill="#ffffff">CORTE</text>
+    <text x="0" y="210" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="900" font-size="84" letter-spacing="-3" fill="url(#titleG)">EXATO</text>
+
+    <text x="2" y="256" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600" font-size="22" fill="rgba(248,250,252,0.78)">Um corte. Duas metades. Olho de águia.</text>
+  </g>
+
+  <!-- Laranja flutuante de apoio -->
+  <g transform="translate(612, 132) rotate(-14)" filter="url(#sd)">
+    <circle cx="0" cy="0" r="64" fill="#ea580c"/>
+    <circle cx="0" cy="0" r="56" fill="#fff7ed"/>
+    <circle cx="0" cy="0" r="49" fill="#fb8500"/>
+    <g stroke="#fff7ed" stroke-width="4.5">
+      <line x1="-49" y1="0" x2="49" y2="0"/><line x1="0" y1="-49" x2="0" y2="49"/>
+      <line x1="-35" y1="-35" x2="35" y2="35"/><line x1="35" y1="-35" x2="-35" y2="35"/>
+    </g>
+    <circle cx="0" cy="0" r="8" fill="#fff7ed"/>
+  </g>
+
+  <!-- Kiwi flutuante de apoio -->
+  <g transform="translate(918, 368) rotate(12)" filter="url(#sd)">
+    <circle cx="0" cy="0" r="62" fill="#78350f"/>
+    <circle cx="0" cy="0" r="54" fill="#ecfccb"/>
+    <circle cx="0" cy="0" r="48" fill="#84cc16"/>
+    <circle cx="0" cy="0" r="18" fill="#fef9c3"/>
+    <g fill="#1c1917">
+      <circle cx="28" cy="0" r="3"/><circle cx="-28" cy="0" r="3"/>
+      <circle cx="0" cy="28" r="3"/><circle cx="0" cy="-28" r="3"/>
+      <circle cx="20" cy="20" r="3"/><circle cx="-20" cy="20" r="3"/>
+      <circle cx="20" cy="-20" r="3"/><circle cx="-20" cy="-20" r="3"/>
+    </g>
+  </g>
+
+  <!-- Melancia protagonista cortada 50/50 -->
+  <g clip-path="url(#wL)" transform="translate(-14, -8)" filter="url(#sd)">
+    <circle cx="764" cy="252" r="138" fill="#16a34a"/>
+    <circle cx="764" cy="252" r="122" fill="#f7fee7"/>
+    <circle cx="764" cy="252" r="109" fill="#ff3b5c"/>
+    <ellipse cx="716" cy="196" rx="44" ry="22" transform="rotate(-30 716 196)" fill="#ffffff" fill-opacity="0.24"/>
+    <g fill="#1f2937">
+      <ellipse cx="712" cy="242" rx="5.5" ry="9.5" transform="rotate(-14 712 242)"/>
+      <ellipse cx="696" cy="296" rx="5.5" ry="9.5" transform="rotate(20 696 296)"/>
+      <ellipse cx="732" cy="316" rx="5.5" ry="9.5" transform="rotate(6 732 316)"/>
+      <ellipse cx="722" cy="198" rx="5" ry="9" transform="rotate(-34 722 198)"/>
+    </g>
+  </g>
+
+  <g clip-path="url(#wR)" transform="translate(14, 8)" filter="url(#sd)">
+    <circle cx="764" cy="252" r="138" fill="#15803d"/>
+    <circle cx="764" cy="252" r="122" fill="#f7fee7"/>
+    <circle cx="764" cy="252" r="109" fill="#e11d48"/>
+    <g fill="#1f2937">
+      <ellipse cx="816" cy="242" rx="5.5" ry="9.5" transform="rotate(14 816 242)"/>
+      <ellipse cx="832" cy="292" rx="5.5" ry="9.5" transform="rotate(-18 832 292)"/>
+      <ellipse cx="798" cy="316" rx="5.5" ry="9.5" transform="rotate(-6 798 316)"/>
+      <ellipse cx="808" cy="200" rx="5" ry="9" transform="rotate(30 808 200)"/>
+    </g>
+  </g>
+
+  <!-- Selos 50.0% / 50.0% -->
+  <g transform="translate(650, 314)" filter="url(#sd)">
+    <rect x="0" y="0" width="92" height="38" rx="19" fill="#2563eb" stroke="#fff" stroke-width="2.5"/>
+    <text x="46" y="25" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="18" fill="#fff">50.0%</text>
+  </g>
+  <g transform="translate(790, 174)" filter="url(#sd)">
+    <rect x="0" y="0" width="92" height="38" rx="19" fill="#16a34a" stroke="#fff" stroke-width="2.5"/>
+    <text x="46" y="25" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="18" fill="#fff">50.0%</text>
+  </g>
+
+  <!-- Lâmina luminosa -->
+  <g filter="url(#gl)">
+    <line x1="792" y1="36" x2="730" y2="464" stroke="url(#slashG)" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <line x1="792" y1="36" x2="730" y2="464" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Faíscas -->
+  <g fill="#ffd166">
+    <circle cx="776" cy="96" r="5"/>
+    <circle cx="806" cy="112" r="3.5" fill="#fff"/>
+    <circle cx="748" cy="402" r="5.5"/>
+    <circle cx="718" cy="382" r="3.5" fill="#fff"/>
+    <path d="M761 236 L765 247 L776 251 L765 255 L761 266 L757 255 L746 251 L757 247 Z" fill="#ffffff"/>
+  </g>
+</svg>
