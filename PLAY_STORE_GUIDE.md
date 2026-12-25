@@ -21,7 +21,7 @@ O projeto já inclui:
 ## Opção 2 (Oficial para Google Play Store): Gerar `.aab` com Capacitor + Android Studio
 Pré-requisitos: **Node.js LTS** e **Android Studio**.
 
-1. **Troque o `appId`** em `capacitor.config.json` (ex.: `com.seunome.corteexato`).
+1. Confirme o `appId` em `capacitor.config.json`: `com.guilhermelobo.corteexato`.
 2. Rode no terminal dentro da pasta do projeto:
    ```bash
    npm install
