@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFF6EB" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Corte Exato: o desafio viciante de precisão 50/50. Arraste para dividir cada forma exatamente na metade e desafie seus amigos no Desafio Diário!" />
+  <title>Corte Exato — Desafio 50/50</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon.svg" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+<body data-theme="fruit">
+  <div id="app" class="app-shell">
+    <!-- Canvas do jogo em tela cheia -->
+    <canvas id="gameCanvas" aria-label="Área do jogo Corte Exato"></canvas>
+
+    <!-- Brilho sutil de impacto -->
+    <div id="impactFlash" class="impact-flash" aria-hidden="true"></div>
+
+    <!-- HUD de jogo -->
+    <header id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="hud-left">
+          <button id="btnPause" class="icon-btn" aria-label="Pausar" title="Pausar">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.6"/><rect x="14" y="5" width="4" height="14" rx="1.6"/></svg>
+          </button>
+          <div class="lives-stack">
+            <div id="livesBox" class="lives-box" aria-label="Vidas"></div>
+            <div id="healDots" class="heal-dots hidden" title="3 perfeitos seguidos recuperam 1 coração">
+              <span class="hd"></span><span class="hd"></span><span class="hd"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="score-wrap">
+            <span id="hudScore" class="score-num">0</span>
+            <span id="hudFever" class="fever-pill hidden">x2</span>
+          </div>
+          <div id="hudSub" class="hud-sub">RODADA 1</div>
+        </div>
+
+        <div class="hud-right">
+          <div id="streakPill" class="streak-pill hidden" title="Sequência de acertos">
+            <span class="streak-flame">🔥</span><span id="streakNum">0</span>
+          </div>
+          <button id="btnRecHud" class="rec-btn" aria-label="Gravar replay em vídeo" title="Gravar replay">
+            <span class="rec-dot"></span><span id="recLabel">REC</span>
+          </button>
+          <button id="btnSoundHud" class="icon-btn" aria-label="Alternar som" title="Som">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="icon-sound-off hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de progresso do Desafio Diário -->
+      <div id="dailyProgress" class="daily-progress hidden" aria-label="Progresso do Desafio Diário"></div>
+
+      <!-- Medidor de precisão / alvo -->
+      <div id="targetCard" class="target-card">
+        <div class="target-label-row">
+          <span id="targetTitle" class="target-title">ALVO</span>
+          <span id="targetNumbers" class="target-numbers">50% / 50%</span>
+          <span id="targetTol" class="target-tol">±10%</span>
+        </div>
+        <div class="target-bar" aria-hidden="true">
+          <div id="targetBarA" class="target-bar-a" style="width: 50%"></div>
+          <div class="target-bar-divider"></div>
+          <div id="targetBarB" class="target-bar-b" style="width: 50%"></div>
+        </div>
+        <div id="targetWarning" class="target-warning hidden">⚠️ DESVIE DO NÚCLEO VERMELHO</div>
+      </div>
+    </header>
+
+    <!-- Barra inferior durante o jogo -->
+    <div id="hudBottom" class="hud-bottom hidden">
+      <button id="btnHudSaveReplay" class="pill-btn replay-pill hidden">🎬 Salvar Replay</button>
+      <div id="hintText" class="hint-text">Arraste para fatiar a forma</div>
+      <div id="zenActions" class="zen-actions hidden">
+        <button id="btnZenIdeal" class="pill-btn">Ver 50/50</button>
+        <button id="btnZenSkip" class="pill-btn">Próxima ↻</button>
+      </div>
+    </div>
+
+    <!-- Banner de Novo Recorde durante a partida -->
+    <div id="recordBanner" class="record-banner hidden">🏆 NOVO RECORDE!</div>
+
+    <!-- TELA INICIAL (Hero Stage) -->
+    <section id="screenHome" class="screen screen-home">
+      <div class="home-top-bar">
+        <button id="btnOpenThemes" class="chip-btn" aria-label="Temas e Skins">
+          <span class="chip-dot"></span>
+          <span id="homeThemeName">Mix Viral</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="home-top-right">
+          <button id="btnOpenA11y" class="icon-btn" aria-label="Acessibilidade (Dark Mode e Daltônico)" title="Acessibilidade">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a6 6 0 0 0 9 9 9 9 0 0 1-9-9z" opacity="0.25"/><circle cx="12" cy="8" r="1.4" fill="currentColor"/><path d="M8 11h8M12 11v4M10 18l2-3 2 3"/></svg>
+          </button>
+          <button id="btnOpenRanking" class="icon-btn" aria-label="Ranking" title="Ranking">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </button>
+          <button id="btnOpenStats" class="icon-btn" aria-label="Estatísticas" title="Estatísticas">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </button>
+          <button id="btnSoundHome" class="icon-btn" aria-label="Alternar som" title="Som">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <svg class="icon-sound-off hidden" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Marca no topo do palco -->
+      <div class="home-brand anim-stagger-1">
+        <div class="brand-eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>DESAFIO DE PRECISÃO 50/50</span>
+        </div>
+        <h1 class="game-title">CORTE <span>EXATO</span></h1>
+      </div>
+
+      <!-- Espaço livre para a fruta protagonista girar e brilhar no canvas -->
+      <div class="home-stage-spacer" aria-hidden="true"></div>
+
+      <!-- Dock inferior premium -->
+      <div class="home-dock">
+        <div class="home-best-row anim-stagger-2">
+          <div class="mini-stat">
+            <span class="mini-label">RECORDE</span>
+            <span id="homeBestScore" class="mini-val">0</span>
+          </div>
+          <div class="mini-sep"></div>
+          <div class="mini-stat">
+            <span class="mini-label">MELHOR Δ</span>
+            <span id="homeBestErr" class="mini-val">—</span>
+          </div>
+          <div class="mini-sep"></div>
+          <div class="mini-stat">
+            <span class="mini-label">PERFEITOS</span>
+            <span id="homePerfects" class="mini-val">0</span>
+          </div>
+        </div>
+
+        <button id="btnPlayClassic" class="btn-primary btn-shine anim-stagger-3">
+          <span class="btn-play-badge">▶</span>
+          <span>JOGAR</span>
+        </button>
+
+        <button id="btnPlayDaily" class="btn-daily anim-stagger-3">
+          <div class="daily-icon-box" aria-hidden="true">📅</div>
+          <div class="btn-daily-left">
+            <span class="daily-tag">Desafio Diário <span id="dailyNumber" class="daily-num-pill">#1</span></span>
+            <span id="dailyStatusText" class="daily-sub">7 formas fixas · mesmo desafio mundial</span>
+          </div>
+          <span id="dailyBadge" class="daily-badge">NOVO</span>
+        </button>
+
+        <div class="home-secondary-row anim-stagger-4">
+          <button id="btnPlayZen" class="btn-secondary">🌿 Modo Zen</button>
+          <button id="btnHowTo" class="btn-secondary">✨ Como jogar</button>
+        </div>
+
+        <div class="home-footer-links anim-stagger-4">
+          <a href="privacy.html" class="footer-link">Privacidade</a>
+          <span class="footer-dot">·</span>
+          <span class="footer-ver">v1.0 Android</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA DE PAUSA -->
+    <div id="modalPause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="pauseTitle" class="modal-title">Pausado</h2>
+          <button id="btnClosePause" class="icon-btn" aria-label="Continuar">✕</button>
+        </div>
+        <div class="modal-toggles">
+          <button id="toggleSound" class="toggle-row">
+            <span>🔊 Efeitos sonoros</span>
+            <span class="toggle-pill" data-state="on">ON</span>
+          </button>
+          <button id="toggleVibrate" class="toggle-row">
+            <span>📳 Vibração tátil</span>
+            <span class="toggle-pill" data-state="on">ON</span>
+          </button>
+          <button id="btnOpenA11yPause" class="toggle-row">
+            <span>👁️ Dark Mode &amp; Daltônico</span>
+            <span class="toggle-pill neutral">Abrir</span>
+          </button>
+        </div>
+        <div class="modal-stack">
+          <button id="btnResume" class="btn-primary small">Continuar</button>
+          <button id="btnRestartPause" class="btn-secondary full">↻ Recomeçar</button>
+          <button id="btnHomePause" class="btn-ghost">Voltar ao início</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELA DE FIM DE JOGO / RESULTADO DIÁRIO -->
+    <section id="screenResult" class="screen screen-result hidden" aria-live="polite">
+      <div class="result-card">
+        <div id="resultBadge" class="result-badge">FIM DE JOGO</div>
+        <div id="resultRankCircle" class="rank-circle hidden">S</div>
+        <div class="result-score-block">
+          <div id="resultScoreLabel" class="result-label">PONTUAÇÃO</div>
+          <div id="resultScore" class="result-score">0</div>
+          <div id="resultBestTag" class="result-best-tag hidden">🏆 NOVO RECORDE PESSOAL</div>
+        </div>
+
+        <div id="resultEmojiGrid" class="result-emoji-grid hidden"></div>
+
+        <div class="result-stats-grid">
+          <div class="rstat">
+            <span class="rstat-val" id="resRound">0</span>
+            <span class="rstat-lbl">Rodadas</span>
+          </div>
+          <div class="rstat">
+            <span class="rstat-val" id="resAvgErr">—</span>
+            <span class="rstat-lbl">Erro Médio</span>
+          </div>
+          <div class="rstat">
+            <span class="rstat-val" id="resBestErr">—</span>
+            <span class="rstat-lbl">Mais Exato</span>
+          </div>
+          <div class="rstat">
+            <span class="rstat-val" id="resPerfects">0</span>
+            <span class="rstat-lbl">Perfeitos</span>
+          </div>
+        </div>
+
+        <div id="resultUnlockToast" class="unlock-toast hidden"></div>
+
+        <!-- Envio rápido para o Ranking Diário -->
+        <div id="dailySubmitBox" class="daily-submit-box hidden">
+          <input id="inputPlayerName" class="name-input" type="text" maxlength="18" placeholder="Seu apelido no ranking..." autocomplete="nickname" />
+          <button id="btnSubmitDaily" class="btn-submit-score">Enviar</button>
+        </div>
+
+        <div class="result-actions">
+          <!-- Recompensas opcionais via anúncio (apenas Modo Infinito, 1x por partida) -->
+          <div id="adRewardsBox" class="ad-rewards-box hidden">
+            <button id="btnReviveAd" class="btn-revive hidden">
+              <span>❤️</span><span>Reviver (+1 vida · vídeo)</span>
+            </button>
+            <button id="btnDoubleAd" class="btn-double hidden">
+              <span>⚡</span><span>Dobrar Pontos (2× · vídeo)</span>
+            </button>
+          </div>
+          <button id="btnDownloadReplay" class="btn-replay hidden">
+            <span>🎬</span><span>Baixar / Postar Replay</span>
+          </button>
+          <button id="btnShareCard" class="btn-share">
+            <span>📸</span><span>Baixar Card p/ Stories</span>
+          </button>
+          <div class="result-bottom-btns">
+            <button id="btnCopyShare" class="btn-secondary">📋 Copiar</button>
+            <button id="btnOpenRankingResult" class="btn-secondary">🏆 Ranking</button>
+          </div>
+          <div class="result-bottom-btns play-again-row">
+            <button id="btnPlayAgain" class="btn-primary small">↻ Jogar</button>
+            <button id="btnResultHome" class="btn-secondary">Início</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL DE RANKING -->
+    <div id="modalRanking" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rankingTitle">
+      <div class="modal-card modal-wide">
+        <div class="modal-head">
+          <h2 id="rankingTitle" class="modal-title">Ranking Diário</h2>
+          <button class="icon-btn close-modal" data-close="modalRanking" aria-label="Fechar">✕</button>
+        </div>
+        <div id="rankingStatusNote" class="ranking-note"></div>
+        <div id="rankingList" class="ranking-list"></div>
+        <button class="btn-primary small close-modal" data-close="modalRanking">Fechar</button>
+      </div>
+    </div>
+
+    <!-- MODAL DE ACESSIBILIDADE (Dark Mode Fotofobia + Modo Daltônico) -->
+    <div id="modalA11y" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="a11yTitle">
+      <div class="modal-card modal-wide">
+        <div class="modal-head">
+          <h2 id="a11yTitle" class="modal-title">Acessibilidade</h2>
+          <button class="icon-btn close-modal" data-close="modalA11y" aria-label="Fechar">✕</button>
+        </div>
+        <p class="modal-desc">Conforto visual para fotofobia e cores seguras com símbolos para daltonismo.</p>
+        <div class="modal-toggles">
+          <button id="toggleDarkMode" class="toggle-row">
+            <span>🌙 Dark Mode (Fotofobia)</span>
+            <span class="toggle-pill" data-state="off">OFF</span>
+          </button>
+          <button id="toggleReduceFlash" class="toggle-row">
+            <span>🛡️ Reduzir flashes e tremores</span>
+            <span class="toggle-pill" data-state="off">OFF</span>
+          </button>
+        </div>
+        <div class="a11y-group">
+          <div class="a11y-label">MODO DALTÔNICO (PALETA + SÍMBOLOS)</div>
+          <div id="colorblindOptions" class="cb-grid">
+            <button type="button" class="cb-btn active" data-cb="off">Padrão</button>
+            <button type="button" class="cb-btn" data-cb="deutan">Deuteranopia / Protanopia<small>Azul · Laranja</small></button>
+            <button type="button" class="cb-btn" data-cb="tritan">Tritanopia<small>Magenta · Ciano</small></button>
+            <button type="button" class="cb-btn" data-cb="contrast">Alto Contraste<small>Ouro · Preto/Branco</small></button>
+          </div>
+        </div>
+        <button class="btn-primary small close-modal" data-close="modalA11y">Pronto</button>
+      </div>
+    </div>
+
+    <!-- MODAL DE TEMAS -->
+    <div id="modalThemes" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="themesTitle">
+      <div class="modal-card modal-wide">
+        <div class="modal-head">
+          <h2 id="themesTitle" class="modal-title">Temas &amp; Lâminas</h2>
+          <button class="icon-btn close-modal" data-close="modalThemes" aria-label="Fechar">✕</button>
+        </div>
+        <p class="modal-desc">Desbloqueie novos visuais e cortes especiais jogando!</p>
+        <div id="themesList" class="themes-list"></div>
+      </div>
+    </div>
+
+    <!-- MODAL DE ESTATÍSTICAS -->
+    <div id="modalStats" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="statsTitle" class="modal-title">Suas Estatísticas</h2>
+          <button class="icon-btn close-modal" data-close="modalStats" aria-label="Fechar">✕</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-tile"><span id="stBest" class="st-val">0</span><span class="st-lbl">Recorde</span></div>
+          <div class="stat-tile"><span id="stGames" class="st-val">0</span><span class="st-lbl">Partidas</span></div>
+          <div class="stat-tile"><span id="stSlices" class="st-val">0</span><span class="st-lbl">Cortes</span></div>
+          <div class="stat-tile"><span id="stPerfects" class="st-val">0</span><span class="st-lbl">Perfeitos</span></div>
+          <div class="stat-tile"><span id="stBestErr" class="st-val">—</span><span class="st-lbl">Melhor Erro</span></div>
+          <div class="stat-tile"><span id="stDailyStreak" class="st-val">0</span><span class="st-lbl">Dias Seguidos</span></div>
+        </div>
+        <a href="privacy.html" class="privacy-pill-link">🔒 Política de Privacidade</a>
+        <button class="btn-primary small close-modal" data-close="modalStats">Fechar</button>
+      </div>
+    </div>
+
+    <!-- MODAL COMO JOGAR -->
+    <div id="modalHowTo" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="howTitle" class="modal-title">Como jogar</h2>
+          <button class="icon-btn close-modal" data-close="modalHowTo" aria-label="Fechar">✕</button>
+        </div>
+        <ul class="howto-list">
+          <li><strong>1. Arraste para cortar</strong><span>Deslize o dedo através da forma em qualquer ângulo.</span></li>
+          <li><strong>2. Acerte a proporção</strong><span>Geralmente <strong>50% / 50%</strong> — atenção aos desafios <strong>30/70</strong> e <strong>40/60</strong>!</span></li>
+          <li><strong>3. Perfeito = bônus</strong><span>Erro ≤ <strong>0.8%</strong> ativa slow-motion, dobra combos e 3 perfeitos seguidos recuperam 1 ❤️.</span></li>
+          <li><strong>4. Desvie do núcleo</strong><span>Em rodadas avançadas, não deixe sua lâmina tocar no núcleo vermelho.</span></li>
+          <li><strong>5. Desafio Diário &amp; Replay</strong><span>7 formas fixas por dia para disputar o ranking e botão <strong>REC</strong> para gravar seu melhor corte!</span></li>
+        </ul>
+        <button class="btn-primary small close-modal" data-close="modalHowTo">Bora fatiar!</button>
+      </div>
+    </div>
+
+    <!-- Toast de feedback -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config.js?v=7" defer></script>
+  <script src="js/native.js?v=7" defer></script>
+  <script src="js/ads.js?v=7" defer></script>
+  <script src="js/storage.js?v=11" defer></script>
+  <script src="js/audio.js?v=7" defer></script>
+  <script src="js/shapes.js?v=11" defer></script>
+  <script src="js/leaderboard.js?v=7" defer></script>
+  <script src="js/recorder.js?v=7" defer></script>
+  <script src="js/share.js?v=7" defer></script>
+  <script src="js/game.js?v=10" defer></script>
+  <script src="js/app.js?v=9" defer></script>
+</body>
+</html>
