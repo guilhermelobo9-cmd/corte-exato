@@ -1,0 +1,8 @@
+node_modules/
+www/
+android/
+.DS_Store
+Thumbs.db
+*.keystore
+*.jks
+local.properties
