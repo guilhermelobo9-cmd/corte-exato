@@ -12,8 +12,6 @@ jobs:
   build-android:
     runs-on: ubuntu-latest
     env:
-      # Configure o secret ADMOB_APP_ID no GitHub para usar seu ID real.
-      # Sem o secret, usa o App ID oficial de teste do Google (evita crash do AdMob).
       ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID || 'ca-app-pub-3940256099942544~3347511713' }}
     steps:
       - name: Baixar código
@@ -40,6 +38,20 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+
+      - name: Gerar ícones nativos Android personalizados
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+          RES="android/app/src/main/res"
+          declare -A SIZES=( [mdpi]=48 [hdpi]=72 [xhdpi]=96 [xxhdpi]=144 [xxxhdpi]=192 )
+          declare -A FGSIZES=( [mdpi]=108 [hdpi]=162 [xhdpi]=216 [xxhdpi]=324 [xxxhdpi]=432 )
+          for D in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            mkdir -p "$RES/mipmap-$D"
+            rsvg-convert -w "${SIZES[$D]}" -h "${SIZES[$D]}" assets/icon.svg -o "$RES/mipmap-$D/ic_launcher.png"
+            rsvg-convert -w "${SIZES[$D]}" -h "${SIZES[$D]}" assets/icon.svg -o "$RES/mipmap-$D/ic_launcher_round.png"
+            rsvg-convert -w "${FGSIZES[$D]}" -h "${FGSIZES[$D]}" assets/icon.svg -o "$RES/mipmap-$D/ic_launcher_foreground.png"
+          done
+          sed -i 's|<color name="ic_launcher_background">.*</color>|<color name="ic_launcher_background">#151932</color>|' "$RES/values/ic_launcher_background.xml" || true
 
       - name: Configurar AdMob App ID e modo retrato no AndroidManifest.xml
         run: |
@@ -70,5 +82,5 @@ jobs:
           cp android/app/build/outputs/apk/debug/app-debug.apk corte-exato-2d.apk
           gh release delete v1.0.0-test --yes --cleanup-tag || true
           gh release create v1.0.0-test corte-exato-2d.apk \
-            --title "Corte Exato 2D — APK de Teste" \
-            --notes "Baixe e toque em **corte-exato-2d.apk** no celular Android para instalar (sem precisar extrair zip!)."
+            --title "Corte Exato 2D — APK com Ícone Novo" \
+            --notes "Baixe e toque em **corte-exato-2d.apk** no celular Android para instalar."
