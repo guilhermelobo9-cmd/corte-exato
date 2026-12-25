@@ -6,11 +6,10 @@ window.CORTE_EXATO_CONFIG = {
   SCORES_TABLE: 'daily_scores',
 
   // Google AdMob (@capacitor-community/admob no Android)
-  // Os IDs abaixo são os IDs OFICIAIS de teste do Google.
-  // Troque pelos seus IDs reais antes de publicar na Play Store!
+  // ID de produção do bloco Premiado. O interstitial ainda usa o ID de teste do Google.
   ADMOB_ENABLED: true,
-  ADMOB_IS_TESTING: true,
-  ADMOB_REWARDED_ID: 'ca-app-pub-3940256099942544/5224354917',
+  ADMOB_IS_TESTING: false,
+  ADMOB_REWARDED_ID: 'ca-app-pub-8881455904826231/5908701019',
   ADMOB_INTERSTITIAL_ID: 'ca-app-pub-3940256099942544/1033173712',
   ADMOB_ENABLE_INTERSTITIAL: false,
   ADMOB_INTERSTITIAL_EVERY: 3,
