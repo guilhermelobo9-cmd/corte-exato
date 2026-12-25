@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFF6EB" />
+  <title>Política de Privacidade — Corte Exato</title>
+  <style>
+    :root {
+      --bg: #fff6eb;
+      --card: #ffffff;
+      --ink: #1e1815;
+      --muted: #6c5b52;
+      --accent: #ff3b5c;
+      --border: rgba(30, 24, 21, 0.09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 18px 48px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.62;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(30, 24, 21, 0.06);
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px 26px;
+      box-shadow: 0 18px 42px rgba(30, 24, 21, 0.08);
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 6px 0 4px;
+      font-size: clamp(26px, 5vw, 34px);
+      font-weight: 950;
+      letter-spacing: -0.03em;
+    }
+    .updated {
+      margin: 0 0 22px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    h2 {
+      margin: 22px 0 8px;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    p, li {
+      font-size: 14.5px;
+      color: #362c27;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+    .note {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fff6eb;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    code {
+      background: rgba(30, 24, 21, 0.07);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Voltar para o jogo</a>
+    <article class="card">
+      <div class="eyebrow">Corte Exato · 50/50</div>
+      <h1>Política de Privacidade</h1>
+      <p class="updated">Última atualização: 25 de dezembro de 2026</p>
+
+      <p>O jogo <strong>Corte Exato</strong> respeita a sua privacidade. Esta página explica de forma simples e transparente quais informações são utilizadas pelo aplicativo.</p>
+
+      <h2>1. Dados salvos no seu dispositivo</h2>
+      <p>O progresso do jogo é armazenado localmente no próprio aparelho (via <code>localStorage</code>), incluindo:</p>
+      <ul>
+        <li>Recorde pessoal, melhor precisão, total de partidas e cortes perfeitos;</li>
+        <li>Preferências de som, vibração tátil e tema visual selecionado;</li>
+        <li>Histórico e sequência do Desafio Diário;</li>
+        <li>Apelido escolhido opcionalmente pelo jogador.</li>
+      </ul>
+      <p>Esses dados podem ser apagados a qualquer momento limpando os dados do aplicativo nas configurações do Android ou do navegador.</p>
+
+      <h2>2. Ranking Online (Desafio Diário)</h2>
+      <p>Quando o recurso de ranking global estiver habilitado pelo desenvolvedor (por meio do serviço <strong>Supabase</strong>), apenas as informações necessárias para exibir o placar do dia são enviadas quando você clica voluntariamente em <strong>Enviar</strong>:</p>
+      <ul>
+        <li>Apelido informado (de 2 a 18 caracteres);</li>
+        <li>Identificador aleatório anônimo gerado no dispositivo (não vinculado a nome real, e-mail ou telefone);</li>
+        <li>Pontuação, erro médio, melhor erro, quantidade de perfeitos e grade de emojis do Desafio Diário.</li>
+      </ul>
+      <p>Recomendamos não inserir dados pessoais (como nome completo, telefone ou e-mail) no campo de apelido.</p>
+
+      <h2>3. Gravação de Replay e Compartilhamento</h2>
+      <p>O botão <strong>REC</strong> grava o conteúdo visual do canvas do jogo localmente na memória do dispositivo para que você possa salvar ou compartilhar o vídeo/card nos aplicativos que escolher. Nenhum vídeo ou imagem é enviado automaticamente aos nossos servidores.</p>
+
+      <h2>4. Anúncios e Permissões (Google AdMob)</h2>
+      <ul>
+        <li>No aplicativo Android, exibimos <strong>anúncios recompensados opcionais</strong> (Google AdMob) — por exemplo, para reviver com +1 vida, dobrar pontos no Modo Infinito ou testar um tema por 1 partida.</li>
+        <li>O Google AdMob pode utilizar o identificador de publicidade do Android (AD_ID) e informações técnicas do dispositivo para veicular e medir anúncios conforme a política de privacidade do Google.</li>
+        <li>Não solicitamos acesso à câmera, microfone, contatos, localização precisa ou dados financeiros.</li>
+      </ul>
+
+      <h2>5. Público Infantil</h2>
+      <p>O jogo é adequado para todas as idades e não coleta intencionalmente dados pessoais identificáveis de crianças.</p>
+
+      <h2>6. Contato e Exclusão de Dados</h2>
+      <p>Para dúvidas, sugestões ou solicitação de exclusão de placar enviado ao ranking online, entre em contato pelo e-mail:</p>
+      <p><strong>seu-email@exemplo.com</strong> <em>(substitua pelo seu e-mail real antes de publicar na Google Play Console)</em></p>
+
+      <div class="note">
+        <strong>Checklist Play Store:</strong> hospede este arquivo em uma URL pública HTTPS (ex.: Cloudflare Pages, GitHub Pages ou Vercel) e informe essa URL no campo <em>Política de Privacidade</em> do Google Play Console.
+      </div>
+    </article>
+  </div>
+</body>
+</html>
