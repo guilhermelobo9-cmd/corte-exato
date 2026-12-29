@@ -3,7 +3,7 @@
 Um jogo mobile-first de precisão 50/50 feito para rodar em WebView Android (Capacitor), PWA offline e publicar na **Google Play Store**.
 
 O projeto já inclui:
-- `package.json` configurado com **Capacitor 6** (`android`, `app`, `haptics`, `splash-screen`, `status-bar`).
+- `package.json` configurado com **Capacitor 8** (`android`, `app`, `haptics`, `splash-screen`, `status-bar`), `minSdkVersion` 24 e `targetSdkVersion` 36.
 - `scripts/build-www.mjs` para empacotar somente os arquivos do jogo em `www/`.
 - `js/native.js` com **StatusBar dinâmica**, **Haptics nativo**, **SplashScreen** e **botão/gesto Voltar do Android**.
 - `.github/workflows/android-build.yml` para **compilar o APK na nuvem** sem instalar Android Studio no PC.
@@ -13,7 +13,7 @@ O projeto já inclui:
 ## Opção 1 (Mais rápida, sem instalar Android Studio): Gerar APK pelo GitHub
 1. Crie um repositório no GitHub e suba todos os arquivos desta pasta.
 2. Abra a aba **Actions → Build Android APK**.
-3. O GitHub compila automaticamente com Node 20 + Java 21 + Android SDK (Capacitor) e libera o download de **`corte-exato-android-apk`** (`app-debug.apk`).
+3. O GitHub compila automaticamente com Node 22 + Java 21 + Android SDK 36 (Capacitor) e libera o download de **`corte-exato-android-apk`** (`app-debug.apk`).
 4. Envie o `.apk` para o seu celular Android e instale para testar!
 
 ---

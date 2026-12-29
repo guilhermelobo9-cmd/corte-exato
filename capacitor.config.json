@@ -2,7 +2,6 @@
   "appId": "com.guilhermelobo.corteexato",
   "appName": "Corte Exato",
   "webDir": "www",
-  "bundledWebRuntime": false,
   "server": {
     "androidScheme": "https"
   },
@@ -23,6 +22,10 @@
     "StatusBar": {
       "overlaysWebView": false,
       "backgroundColor": "#FFF7ED",
+      "style": "LIGHT"
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
       "style": "LIGHT"
     }
   }
