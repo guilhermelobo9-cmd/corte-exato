@@ -37,16 +37,30 @@ jobs:
             echo "SIGNED=true" >> "$GITHUB_ENV"
           fi
 
-      - name: Configurar Node.js 20
+      - name: Configurar Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Configurar Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
+
+      - name: Instalar Android SDK 36
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | sort | tail -n 1)"
+          fi
+          if [ -z "$SDKMANAGER" ]; then
+            echo "sdkmanager not found under $SDK_ROOT"
+            exit 1
+          fi
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
       - name: Instalar dependências
         run: npm install
@@ -58,6 +72,8 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+          node scripts/patch-android-sdk.mjs
+          node scripts/check-android-sdk.mjs
 
       - name: Gerar ícones nativos Android personalizados
         run: |
@@ -114,6 +130,14 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew bundleRelease
+
+      - name: Conferir minSdk/targetSdk/compileSdk no AAB
+        run: |
+          curl -fsSL -L -o /tmp/bundletool.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          echo "BUNDLETOOL_JAR=/tmp/bundletool.jar" >> "$GITHUB_ENV"
+          java -jar /tmp/bundletool.jar dump manifest --bundle android/app/build/outputs/bundle/release/app-release.aab | tee /tmp/aab-manifest.xml
+          grep -E "minSdkVersion|targetSdkVersion|compileSdkVersion" /tmp/aab-manifest.xml
+          BUNDLETOOL_JAR=/tmp/bundletool.jar node scripts/dump-android-sdk.mjs android/app/build/outputs/bundle/release/app-release.aab
 
       - name: Disponibilizar AAB para Google Play Console
         uses: actions/upload-artifact@v4
