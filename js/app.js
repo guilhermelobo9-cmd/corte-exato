@@ -510,47 +510,79 @@
     }[ch]));
   }
 
+  function collectLocalRankingRows() {
+    const rows = Array.isArray(data.localHistory) ? data.localHistory.slice() : [];
+    const seenDailyDates = new Set(
+      rows.filter((it) => it && it.mode === 'daily' && it.date).map((it) => it.date)
+    );
+    const dailyResults = data.dailyResults && typeof data.dailyResults === 'object' ? data.dailyResults : {};
+    for (const [date, result] of Object.entries(dailyResults)) {
+      if (!result || seenDailyDates.has(date)) continue;
+      rows.push({
+        mode: 'daily',
+        score: result.score,
+        avgErr: result.avgErr,
+        bestErr: result.bestErr,
+        perfects: result.perfects,
+        emojis: result.emojis || '',
+        date,
+        dailyNumber: result.dailyNumber || ST.getDailyNumber(date),
+      });
+    }
+    rows.sort((a, b) => (b.score || 0) - (a.score || 0));
+    return rows.slice(0, 12);
+  }
+
+  function renderLocalRanking(note, list, dailyNumber, noteText) {
+    note.textContent = noteText || 'Ranking local (neste aparelho)';
+    const localItems = collectLocalRankingRows();
+    if (!localItems.length) {
+      list.innerHTML = '<div class="rank-empty">Jogue uma partida ou o Desafio Diário para registrar seu primeiro placar aqui!</div>';
+      return;
+    }
+    list.innerHTML = localItems.map((it, i) => {
+      const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}`;
+      const label = it.mode === 'daily' ? `Diário #${it.dailyNumber || dailyNumber}` : 'Infinito';
+      const name = escapeHtml(data.playerName || 'Você');
+      return `
+        <div class="rank-row me${i < 3 ? ' top' : ''}">
+          <div class="rank-pos">${medal}</div>
+          <div class="rank-info">
+            <div class="rank-name">${name} · ${label}</div>
+            <div class="rank-sub">${it.emojis ? escapeHtml(it.emojis) + ' · ' : ''}Erro médio ${it.avgErr ?? '—'}%</div>
+          </div>
+          <div class="rank-score">${it.score}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
   async function openRankingModal() {
     A.click();
     const today = ST.getTodayKey();
     const num = ST.getDailyNumber(today);
-    $('rankingTitle').textContent = `Ranking Diário #${num}`;
     const note = $('rankingStatusNote');
     const list = $('rankingList');
     modalRanking.classList.remove('hidden');
 
     const cfg = LB.getConfig();
     if (!cfg.configured) {
-      note.innerHTML = 'Modo local ativo (seus melhores placares). Para liberar o <strong>Ranking Mundial Real</strong>, cole sua URL e chave pública do Supabase em <code>js/config.js</code>.';
-      const localItems = (data.localHistory || []).slice(0, 12);
-      if (!localItems.length) {
-        list.innerHTML = '<div class="rank-empty">Jogue uma partida ou o Desafio Diário para registrar seu primeiro placar aqui!</div>';
-        return;
-      }
-      list.innerHTML = localItems.map((it, i) => {
-        const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}`;
-        const label = it.mode === 'daily' ? `Diário #${it.dailyNumber || num}` : 'Infinito';
-        const name = escapeHtml(data.playerName || 'Você');
-        return `
-          <div class="rank-row me${i < 3 ? ' top' : ''}">
-            <div class="rank-pos">${medal}</div>
-            <div class="rank-info">
-              <div class="rank-name">${name} · ${label}</div>
-              <div class="rank-sub">${it.emojis ? escapeHtml(it.emojis) + ' · ' : ''}Erro médio ${it.avgErr ?? '—'}%</div>
-            </div>
-            <div class="rank-score">${it.score}</div>
-          </div>
-        `;
-      }).join('');
+      $('rankingTitle').textContent = 'Ranking';
+      renderLocalRanking(note, list, num);
       return;
     }
 
+    $('rankingTitle').textContent = `Ranking Diário #${num}`;
     note.textContent = 'Carregando placar mundial de hoje...';
     list.innerHTML = '<div class="rank-empty">⏳ Buscando ranking online...</div>';
     const res = await LB.fetchDailyLeaderboard(today, 25);
     if (!res.ok) {
-      note.textContent = 'Não foi possível conectar ao ranking online agora.';
-      list.innerHTML = '<div class="rank-empty">Verifique a conexão ou as chaves do Supabase em js/config.js.</div>';
+      renderLocalRanking(
+        note,
+        list,
+        num,
+        'Não foi possível atualizar o ranking online. Mostrando seus placares neste aparelho.'
+      );
       return;
     }
     note.textContent = `🌍 Ranking Global Online · Desafio #${num} · Top ${res.rows.length || 0}`;

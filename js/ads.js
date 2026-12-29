@@ -74,10 +74,10 @@
       overlay.setAttribute('aria-modal', 'true');
       overlay.innerHTML = `
         <div class="ad-sim-card">
-          <div class="ad-sim-tag">PRÉVIA DE ANÚNCIO DE TESTE</div>
+          <div class="ad-sim-tag">VÍDEO RECOMPENSADO</div>
           <div class="ad-sim-icon">🎬</div>
           <div class="ad-sim-title">${label}</div>
-          <div class="ad-sim-sub">No app Android real, o Google AdMob exibe um vídeo curto aqui.</div>
+          <div class="ad-sim-sub">Assista até o fim para receber a recompensa.</div>
           <div class="ad-sim-bar"><div class="ad-sim-fill" id="adSimFill"></div></div>
           <div class="ad-sim-timer" id="adSimTimer">Liberando recompensa em 3s...</div>
           <button type="button" class="ad-sim-cancel" id="adSimCancel">Fechar sem prêmio</button>
