@@ -4,6 +4,7 @@
   "private": true,
   "description": "Corte Exato — jogo mobile Android de precisão 50/50 pronto para Play Store via Capacitor",
   "scripts": {
+    "test": "node scripts/test-player-ui.mjs",
     "build:www": "node scripts/build-www.mjs",
     "android:add": "npm run build:www && npx cap add android && npx cap sync android",
     "android:sync": "npm run build:www && npx cap sync android",
